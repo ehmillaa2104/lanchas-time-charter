@@ -310,6 +310,9 @@ html.pmode .pexit:hover{opacity:1}
 .m2ct{font-size:clamp(15px,1.4vw,27px)}
 .m2ct th{font-size:clamp(16px,1.5vw,29px)}
 .m2ct th:first-child{width:31%}
+.m2ct thead th{vertical-align:top}
+.m2go{display:inline-block;margin-top:.9vh;appearance:none;font:700 clamp(12px,.9vw,17px) Inter,sans-serif;padding:.35em .95em;border-radius:999px;border:1px solid rgba(93,202,165,.55);background:rgba(93,202,165,.12);color:#C0DD97;cursor:pointer;white-space:nowrap}
+.m2go:hover{background:rgba(93,202,165,.25)}
 .m2ct .m2dh{font-size:.7em;font-weight:800;margin-left:.35em}
 .m2ct tr.m2sav.m2s2 td{font-size:1em;font-weight:700;border-top:1px solid rgba(255,255,255,.08)}
 .m2ct tr.m2sav.m2s2 td:first-child{color:rgba(241,239,232,.6)}
@@ -1924,7 +1927,7 @@ function renderPres(){
  <section class="sl m2s">${numB(2)}
   <p class="kick">Modelos vs nueva línea base</p>
   <div class="m2c1">
-   <table class="cmt m2ct"><thead><tr><th></th><th>Hoy<small>situación actual</small></th><th>Modelo<small>cálculo anterior</small></th><th>Nueva línea base<small>Modelo 2</small></th></tr></thead><tbody>
+   <table class="cmt m2ct"><thead><tr><th></th><th>Hoy<small>situación actual</small></th><th>Modelo<small>cálculo anterior</small><button class="m2go" data-goto="opcion-1">Ver horario ↗</button></th><th>Nueva línea base<small>Modelo 2</small><button class="m2go" data-goto="modelo-2">Ver horario ↗</button></th></tr></thead><tbody>
     <tr><td>Horas al año</td><td>${nfp(tH)} h</td><td>${nfp(h0)} h</td><td>${nfp(h2)} h${h2!==h0?` <span class="m2dh ${h2<h0?'cdn':'cup'}">${h2<h0?'−':'+'}${nfp(Math.abs(h2-h0))} h</span>`:''}</td></tr>
     <tr><td>Cobertura</td><td></td><td>${c0}%</td><td>${c2}%</td></tr>
     <tr><td>Horas no cubiertas</td><td></td><td>${nfp(u0)} h</td><td>${nfp(u2)} h</td></tr>
@@ -2130,6 +2133,10 @@ function show(id){
 }
 tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;location.hash=b.dataset.id;show(b.dataset.id);});
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+// Botones "Ver horario" de la presentación (30 nov 2026): salen de la pantalla completa y abren la pestaña del modelo
+document.addEventListener('click',e=>{const b=e.target.closest('[data-goto]');if(!b)return;const H=document.documentElement;
+ if(H.classList.contains('pmode')){H.classList.remove('pmode');if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});}
+ const id=b.dataset.goto;if(location.hash.slice(1)===id)show(id);else location.hash=id;setTimeout(()=>window.scrollTo(0,0),60);});
 show(location.hash.slice(1));
 
 // Pestañas que se esconden al bajar y aparecen al subir o al acercar el mouse arriba
