@@ -300,8 +300,11 @@ html.pmode .pexit:hover{opacity:1}
 .sl h2.m2h{margin:0;font-size:clamp(26px,2.3vw,44px);font-weight:900;line-height:1.08;letter-spacing:-.02em;color:#fff}
 .sl h2.m2h em{font-style:normal;background:linear-gradient(90deg,var(--ac1),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .m2g .col{gap:3vh}
-.sl h2.m2h.m2ob{font-size:clamp(26px,2.75vw,53px);line-height:1.1}
+.m2g>.col:first-child{container-type:inline-size}
+.sl h2.m2h.m2ob{font-size:clamp(18px,6.2cqi,53px);line-height:1.1}
 .m2nw{white-space:nowrap}
+@container (max-width:300px){.m2nw{white-space:normal}}
+@media (max-width:700px){.m2g{grid-template-columns:minmax(0,1fr)}.sl h2.m2h.m2ob{font-size:clamp(18px,6.2cqi,34px)}}
 .m2nl{margin:0;font-size:clamp(17px,1.45vw,27px);line-height:1.35;color:rgba(241,239,232,.85)}
 .m2nl b{color:#fff;font-weight:800}
 .m2bl{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:1.7vh}
