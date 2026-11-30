@@ -351,6 +351,9 @@ html.pmode .pexit:hover{opacity:1}
 .m2k3 b{font-size:clamp(36px,3.6vw,70px);font-weight:900;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
 .m2k3 b span{font-size:.45em;font-weight:700;color:rgba(241,239,232,.75);margin-left:.2em}
 .m2bn{font-size:clamp(22px,2vw,38px);font-weight:900;color:#fff;line-height:1.1}
+.m2pp{display:flex;flex:1}
+.m2pp .col{flex:1;gap:3.2vh;justify-content:center;padding-left:4vw;padding-right:4vw}
+.m2pp .rw{font-size:clamp(21px,2.1vw,40px)}
 .m2l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2vw;flex:1;align-items:stretch}
 .m2l .col{gap:2.6vh;justify-content:center}
 .m2l .rw{font-size:clamp(20px,1.95vw,37px)}
@@ -1928,7 +1931,7 @@ function renderPresAll(){
    <p class="lead">Línea base acotada a lo fijo, comparación con el Modelo y cómo licitarla</p>
   </div>
   <div class="val"><p>En esta sección</p><ul>
-   <li>Objetivo</li><li>Modelos vs nueva línea base</li><li>Estrategia de licitación</li><li>Necesidades del trimestre</li><li>Por definir y próximos pasos</li>
+   <li>Objetivo</li><li>Modelos vs nueva línea base</li><li>Estrategia de licitación</li><li>Necesidades del trimestre</li><li>Próximos pasos</li>
   </ul></div>
  </section>
  <section class="sl m2s">${numB(1)}
@@ -1999,19 +2002,14 @@ function renderPresAll(){
   </div>
  </section>
  <section class="sl m2s">${numB(5)}
-  <p class="kick">Por definir y próximos pasos</p>
-  <div class="m2l">
+  <p class="kick">Próximos pasos</p>
+  <div class="m2pp">
    <div class="col">
-    <span class="cvt">Por definir, fuera de la licitación</span>
-    ${row('01','<b>Costo de la Comanche</b>',`Propuesta: valorarla a la hora del paquete. En el Modelo 2 hace ${fmt(comH)} h por semana: a ${money(avg)}/h serían ${kf(comV)} al año (hoy cuesta ${kf(COMANCHE)})`)}
-    ${row('02','<b>Dónde reporta el coordinador logístico</b>','Operaciones de MOTI y de TT siguen a cargo de sus viajes: sin intermediarios. Puede reportar a los dos jefes o al área más organizada')}
-   </div>
-   <div class="col">
-    <span class="cvt">Próximos pasos</span>
-    ${row('01','<b>Validar el programa de viajes</b>','Con operaciones de MOTI y de Trader Tanker')}
-    ${row('02','<b>Confirmar la gente de Melones por ronda</b>','El modelo supone 10 personas en cada ronda')}
-    ${row('03','<b>Preparar el pliego del trimestre</b>','Programa, tolerancia, lotes de personal y carga, hora adicional')}
-    ${row('04','<b>Invitar a los proveedores y comparar</b>','Contra el costo actual y el Modelo')}
+    ${row('01','<b>Preparar el pliego del trimestre</b>','')}
+    ${row('02','<b>Invitar a los proveedores y comparar los resultados</b>','')}
+    ${row('03','<b>Definir el costo de la Comanche</b>','')}
+    ${row('04','<b>Definir a dónde reporta el coordinador logístico</b>','')}
+    ${row('05','<b>Crear una herramienta digital para agendar los viajes y ponerla a prueba</b>','')}
    </div>
   </div>
  </section>`;})()}<!--/P2-->
