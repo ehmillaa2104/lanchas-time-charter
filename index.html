@@ -1710,7 +1710,12 @@ function cobPond(mi){const CV=lbCalc(mi),CAT=LB_DATA.categorias,TH=CAT.reduce((a
  const HM={'Relevos MOTI':'Relevos MOTI','Contratistas MOTI':'Contratistas MOTI','Relevo de tripulantes TT':'Relevo de tripulantes TT','Suministro de materiales':'Suministro de materiales TT','Comida':'Comida TT','Materiales y equipos de urgencia y traspaso entre barcazas':'Materiales y equipos de urgencia y traspaso entre barcazas','Técnicos TT y demás tareas variables programables':'Técnicos TT y demás tareas programables'};
  const hk=n=>{const nm=n.startsWith('Movimientos de tripulantes')?'Movimientos de tripulantes TT':HM[n];const c=CAT.find(c=>c.categoria===nm);return c?c.horas_anio:0;};
  let w0=0,w1=0;CV.cob2.forEach(r=>{w0+=hk(r[0])*r[1][0];w1+=hk(r[0])*r[1][1];});return [w0/TH,w1/TH];}
-function renderPres(){
+// La presentación de la nueva línea base (parte 2) va en su propia pestaña desde el 30 nov 2026 (pedido de Esteban).
+// renderPresAll arma todo; renderPres deja la principal sin la parte 2 y renderPresLB deja solo la parte 2, con su botón de pantalla completa.
+function renderPres(){const h=renderPresAll(),a=h.indexOf('<!--P2-->'),b=h.indexOf('<!--/P2-->');return a<0?h:h.slice(0,a)+h.slice(b+10);}
+function renderPresLB(){const h=renderPresAll(),a=h.indexOf('<!--P2-->'),b=h.indexOf('<!--/P2-->'),pe=h.indexOf('</div>',h.indexOf('class="pbar"'))+6;return h.slice(0,pe)+h.slice(a+9,b)+'</div>';}
+const PRES_IDS=['presentacion','nueva-linea-base'];
+function renderPresAll(){
  ['.keys','#hsub','#st'].forEach(q=>{const el=document.querySelector(q);if(el)el.style.display='none';});
  const n=7,nA=4,num=i=>`<span class="bar"><i style="width:${i/n*100}%"></i></span><span class="num">${String(i).padStart(2,'0')} / ${String(n).padStart(2,'0')}</span>`;
  const numA=i=>`<span class="bar" style="right:17vw"><i style="width:${i/nA*100}%"></i></span><span class="num">ANEXO ${i} / ${nA}</span>`;
@@ -1878,7 +1883,7 @@ function renderPres(){
    ${card('04',`<b>Logística de materiales e insumos</b><small>Consolidar los pedidos de materiales, insumos y consumibles para aprovechar cada viaje y extender la autonomía de los barcos entre entregas.</small>`)}
   </div>
  </section>
- ${(()=>{   // Parte 2 (27 nov 2026, pedido de Esteban): objetivo, Modelo contra Modelo 2, paquete por necesidades, estrategia de licitación, por definir y próximos pasos
+ <!--P2-->${(()=>{   // Parte 2 (27 nov 2026, pedido de Esteban): objetivo, Modelo contra Modelo 2, paquete por necesidades, estrategia de licitación, por definir y próximos pasos
   const nB=4,numB=i=>`<span class="bar" style="right:22vw"><i style="width:${i/nB*100}%"></i></span><span class="num">MODELO 2 · ${String(i).padStart(2,'0')} / ${String(nB).padStart(2,'0')}</span>`;
   const M0=MODELS[0],M2=MODELS[1],s0=stats(M0),s2=stats(M2),avg=BASE_COST/tH;
   // cobertura del mismo día, ponderada por horas y sin la Comanche; se redondea hacia abajo (90% y 85% con lo guardado el 26 nov)
@@ -1972,7 +1977,7 @@ function renderPres(){
     ${row('04','<b>Invitar a los proveedores y comparar</b>','Contra el costo actual y el Modelo')}
    </div>
   </div>
- </section>`;})()}
+ </section>`;})()}<!--/P2-->
  ${(()=>{const pl=MODELS[0].plan,DS=[0,1,2,3,4,5,6],WE=[5,6];
   const hrs=(k,days,a,b)=>days.reduce((t,d)=>t+pl[d][k].filter(e=>!e[6]).reduce((u,e)=>u+Math.max(0,Math.min(e[1],b)-Math.max(e[0],a)),0),0);
   const u=(k,days,a,b)=>Math.round(hrs(k,days,a,b)/(days.length*(b-a))*100);
@@ -2115,7 +2120,7 @@ function renderPres(){
  </section>`;})()}
  </div>`;
 }
-VIEWS.unshift({id:'presentacion',name:'Presentación',r:renderPres});
+VIEWS.unshift({id:'presentacion',name:'Presentación',r:renderPres},{id:'nueva-linea-base',name:'Nueva línea base',r:renderPresLB});
 {const im=VIEWS.findIndex(v=>v.id==='opcion-1');if(im>1)VIEWS.splice(1,0,VIEWS.splice(im,1)[0]);}
 {const im=VIEWS.findIndex(v=>v.id==='modelo-2');if(im>2)VIEWS.splice(2,0,VIEWS.splice(im,1)[0]);}
 const tabs=document.getElementById('tabs'),view=document.getElementById('view');
@@ -2123,7 +2128,7 @@ tabs.innerHTML=VIEWS.map(v=>`<button class="tab" data-id="${v.id}">${v.name}</bu
 let current='';
 function show(id){
  const v=VIEWS.find(x=>x.id===id)||VIEWS[0];current=v.id;
- const wr=document.querySelector('.wrap');if(wr){wr.classList.toggle('wide',v.id==='presentacion');wr.classList.toggle('big',MODELS.some(m=>m.id===v.id));}document.documentElement.classList.toggle('snap',v.id==='presentacion');
+ const wr=document.querySelector('.wrap');if(wr){wr.classList.toggle('wide',PRES_IDS.includes(v.id));wr.classList.toggle('big',MODELS.some(m=>m.id===v.id));}document.documentElement.classList.toggle('snap',PRES_IDS.includes(v.id));
  const ks=document.querySelector('.keys');if(ks)ks.style.display=v.id==='actual'?'none':'';
  const hs=document.getElementById('hsub');if(hs)hs.style.display=v.id==='actual'?'none':'';
  const stl=document.getElementById('st');if(stl)stl.style.display=MODELS.some(m=>m.id===v.id)?'':'none';
