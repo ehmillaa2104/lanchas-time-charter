@@ -295,12 +295,13 @@ html.pmode .pexit:hover{opacity:1}
 .cvb b{display:block;margin-bottom:.6vh;font-size:.9em;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ac1)}
 /* Parte 2 de la presentación: Modelo 2 y licitación (27 nov 2026) */
 .m2s{gap:3vh}
-.m2g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:2vw;flex:1;align-items:stretch}
+.m2g{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:2vw;flex:1;align-items:stretch}
 .m2g .col{gap:2.6vh;justify-content:center}
 .sl h2.m2h{margin:0;font-size:clamp(26px,2.3vw,44px);font-weight:900;line-height:1.08;letter-spacing:-.02em;color:#fff}
 .sl h2.m2h em{font-style:normal;background:linear-gradient(90deg,var(--ac1),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .m2g .col{gap:3vh}
-.sl h2.m2h.m2ob{font-size:clamp(34px,3.4vw,64px);line-height:1.06}
+.sl h2.m2h.m2ob{font-size:clamp(26px,2.75vw,53px);line-height:1.1}
+.m2nw{white-space:nowrap}
 .m2nl{margin:0;font-size:clamp(17px,1.45vw,27px);line-height:1.35;color:rgba(241,239,232,.85)}
 .m2nl b{color:#fff;font-weight:800}
 .m2bl{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:1.7vh}
@@ -1938,7 +1939,7 @@ function renderPresAll(){
   <p class="kick">Objetivo</p>
   <div class="m2g">
    <div class="col">
-    <h2 class="m2h m2ob">Ajustar la <em>línea base</em> para licitar un paquete de horas /&nbsp;necesidades</h2>
+    <h2 class="m2h m2ob">Ajustar la <em>línea base</em><br>para licitar un<br><span class="m2nw">paquete de horas / necesidades</span></h2>
    </div>
    <div class="col">
     <span class="cvt">Consideraciones</span>
