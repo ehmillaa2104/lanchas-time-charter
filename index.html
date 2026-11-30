@@ -344,11 +344,22 @@ html.pmode .pexit:hover{opacity:1}
 .m2tot{display:flex;flex-wrap:wrap;gap:.8vh 2vw;padding-top:1.4vh;border-top:1px solid rgba(255,255,255,.14);font-size:clamp(15px,1.2vw,22px);color:rgba(241,239,232,.8)}
 .m2tot b{color:#C0DD97;font-weight:900;font-size:1.25em}
 .m2tot .vv b{color:#F5B65A}
+.m2nq{display:flex;flex-direction:column;gap:3vh;flex:1;justify-content:center}
+.m2k3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2vw}
+.m2k3>div{border-radius:18px;padding:2vh 1.5vw;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);display:flex;flex-direction:column;gap:.7vh}
+.m2k3 small{font-size:clamp(13px,1.05vw,19px);font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ac1)}
+.m2k3 b{font-size:clamp(36px,3.6vw,70px);font-weight:900;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.m2k3 b span{font-size:.45em;font-weight:700;color:rgba(241,239,232,.75);margin-left:.2em}
+.m2bn{font-size:clamp(22px,2vw,38px);font-weight:900;color:#fff;line-height:1.1}
 .m2l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2vw;flex:1;align-items:stretch}
 .m2l .col{gap:2.6vh;justify-content:center}
 .m2l .rw{font-size:clamp(20px,1.95vw,37px)}
 .m2l .rw small{font-size:.66em}
 .m2l .col{gap:3.4vh}
+.m2l.m2sp{flex:none}
+.m2l.m2sp .col{gap:2.2vh;justify-content:flex-start}
+.m2sp .m2cp>div{grid-template-columns:clamp(150px,11.5vw,225px) minmax(0,1fr) clamp(150px,11vw,215px);font-size:clamp(15px,1.25vw,23px)}
+.m2cg{margin:0;font-size:clamp(15px,1.25vw,23px);font-weight:700;color:#F1EFE8}
 .m2pv{display:flex;flex-wrap:wrap;gap:.8vh .6vw}
 .m2pv span{font-size:clamp(15px,1.2vw,22px);font-weight:800;color:#04342C;background:linear-gradient(90deg,var(--ac1),var(--ac2));border-radius:999px;padding:.3em .9em}
 .m2pv small{flex-basis:100%;font-size:clamp(13px,1vw,18px);color:rgba(241,239,232,.6)}
@@ -1884,7 +1895,7 @@ function renderPresAll(){
   </div>
  </section>
  <!--P2-->${(()=>{   // Parte 2 (27 nov 2026, pedido de Esteban): objetivo, Modelo contra Modelo 2, paquete por necesidades, estrategia de licitación, por definir y próximos pasos
-  const nB=4,numB=i=>`<span class="bar" style="right:22vw"><i style="width:${i/nB*100}%"></i></span><span class="num">MODELO 2 · ${String(i).padStart(2,'0')} / ${String(nB).padStart(2,'0')}</span>`;
+  const nB=5,numB=i=>`<span class="bar" style="right:22vw"><i style="width:${i/nB*100}%"></i></span><span class="num">MODELO 2 · ${String(i).padStart(2,'0')} / ${String(nB).padStart(2,'0')}</span>`;
   const M0=MODELS[0],M2=MODELS[1],s0=stats(M0),s2=stats(M2),avg=BASE_COST/tH;
   // cobertura del mismo día, ponderada por horas y sin la Comanche; se redondea hacia abajo (90% y 85% con lo guardado el 26 nov)
   const cv0=cobPond(0),cv2=cobPond(1),c0=Math.floor(cv0[0]),c2=Math.floor(cv2[0]);
@@ -1913,7 +1924,7 @@ function renderPresAll(){
    <p class="lead">Línea base acotada a lo fijo, comparación con el Modelo y cómo licitarla</p>
   </div>
   <div class="val"><p>En esta sección</p><ul>
-   <li>Objetivo</li><li>Modelos vs nueva línea base</li><li>Estrategia de licitación</li><li>Por definir y próximos pasos</li>
+   <li>Objetivo</li><li>Modelos vs nueva línea base</li><li>Necesidades del trimestre</li><li>Estrategia de licitación</li><li>Por definir y próximos pasos</li>
   </ul></div>
  </section>
  <section class="sl m2s">${numB(1)}
@@ -1946,6 +1957,28 @@ function renderPresAll(){
   </div>
  </section>
  <section class="sl m2s">${numB(3)}
+  <p class="kick">Necesidades del trimestre</p>
+  <div class="m2nq">
+   <div class="m2k3">
+    <div><small>Horas de navegación</small><b>${nfp(qH)}<span>h</span></b></div>
+    <div><small>Viajes</small><b>${nfp(qN)}</b></div>
+    <div><small>Semanas</small><b>${Q}</b></div>
+   </div>
+   <div class="m2l m2sp">
+    <div class="col">
+     <span class="cvt">Transporte de personal</span>
+     <b class="m2bn">${nfp(per.length*Q)} viajes · ${nfp(hh(per)*Q)} h</b>
+     <div class="m2cp">${caps.map(x=>`<div><span>Hasta ${x.c} personas</span><div class="m2bt"><i style="width:${x.h/mxC*100}%"></i></div><em>${nfp(x.n)} viajes · ${nfp(x.h)} h</em></div>`).join('')}</div>
+    </div>
+    <div class="col">
+     <span class="cvt">Carga de materiales</span>
+     <b class="m2bn">${nfp(car.length*Q)} viajes · ${nfp(hh(car)*Q)} h</b>
+     <p class="m2cg">Hasta ${fmt(cT)} t y ${cP} personas por viaje</p>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section class="sl m2s">${numB(4)}
   <p class="kick">Estrategia de licitación</p>
   <div class="m2l">
    <div class="col">
@@ -1961,7 +1994,7 @@ function renderPresAll(){
    </div>
   </div>
  </section>
- <section class="sl m2s">${numB(4)}
+ <section class="sl m2s">${numB(5)}
   <p class="kick">Por definir y próximos pasos</p>
   <div class="m2l">
    <div class="col">
