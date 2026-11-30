@@ -1894,7 +1894,7 @@ function renderPres(){
    <p class="lead">Línea base acotada a lo fijo, comparación con el Modelo y cómo licitarla</p>
   </div>
   <div class="val"><p>En esta sección</p><ul>
-   <li>Objetivo</li><li>Modelo y Modelo 2</li><li>Paquete por necesidades</li><li>Estrategia de licitación</li><li>Por definir y próximos pasos</li>
+   <li>Objetivo</li><li>Modelos vs nueva línea base</li><li>Paquete por necesidades</li><li>Estrategia de licitación</li><li>Por definir y próximos pasos</li>
   </ul></div>
  </section>
  <section class="sl m2s">${numB(1)}
@@ -1911,9 +1911,9 @@ function renderPres(){
   </div>
  </section>
  <section class="sl m2s">${numB(2)}
-  <p class="kick">Modelo y Modelo 2</p>
+  <p class="kick">Modelos vs nueva línea base</p>
   <div class="m2c1">
-   <table class="cmt m2ct"><thead><tr><th></th><th>Hoy<small>situación actual</small></th><th>Modelo<small>cálculo anterior</small></th><th>Modelo 2<small>nueva estimación</small></th><th>Diferencia<small>Modelo 2 vs Modelo</small></th></tr></thead><tbody>
+   <table class="cmt m2ct"><thead><tr><th></th><th>Hoy<small>situación actual</small></th><th>Modelo<small>cálculo anterior</small></th><th>Nueva línea base<small>Modelo 2</small></th><th>Diferencia<small>línea base vs Modelo</small></th></tr></thead><tbody>
     <tr><td>Horas al año</td><td>${nfp(tH)} h</td><td>${nfp(h0)} h</td><td>${nfp(h2)} h</td><td>${dd(h2-h0,v=>nfp(v)+' h',1)}</td></tr>
     <tr><td>Cobertura</td><td></td><td>${c0}%</td><td>${c2}%</td><td>${dd(c2-c0,v=>v+' puntos',-1)}</td></tr>
     <tr><td>Horas no cubiertas</td><td></td><td>${nfp(u0)} h</td><td>${nfp(u2)} h</td><td>${dd(u2-u0,v=>nfp(v)+' h',1)}</td></tr>
