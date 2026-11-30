@@ -1928,7 +1928,7 @@ function renderPresAll(){
    <p class="lead">Línea base acotada a lo fijo, comparación con el Modelo y cómo licitarla</p>
   </div>
   <div class="val"><p>En esta sección</p><ul>
-   <li>Objetivo</li><li>Modelos vs nueva línea base</li><li>Necesidades del trimestre</li><li>Estrategia de licitación</li><li>Por definir y próximos pasos</li>
+   <li>Objetivo</li><li>Modelos vs nueva línea base</li><li>Estrategia de licitación</li><li>Necesidades del trimestre</li><li>Por definir y próximos pasos</li>
   </ul></div>
  </section>
  <section class="sl m2s">${numB(1)}
@@ -1961,6 +1961,22 @@ function renderPresAll(){
   </div>
  </section>
  <section class="sl m2s">${numB(3)}
+  <p class="kick">Estrategia de licitación</p>
+  <div class="m2l">
+   <div class="col">
+    ${row('01','<b>Licitar un trimestre como prueba</b>','')}
+    ${row('02','<b>Horas efectivas de navegación, con 30 minutos de tolerancia por viaje</b>','')}
+    ${row('03','<b>Personal y carga por separado o en un solo paquete</b>','')}
+   </div>
+   <div class="col">
+    ${row('04','<b>Hora adicional según el tipo de lancha</b>','')}
+    ${row('05','<b>El proveedor propone las lanchas</b>','')}
+    <span class="cvt">Posibles proveedores</span>
+    <div class="m2pv">${pvs}</div>
+   </div>
+  </div>
+ </section>
+ <section class="sl m2s">${numB(4)}
   <p class="kick">Necesidades del trimestre</p>
   <div class="m2nq">
    <div class="m2k3">
@@ -1979,22 +1995,6 @@ function renderPresAll(){
      <b class="m2bn">${nfp(car.length*Q)} viajes · ${nfp(hh(car)*Q)} h</b>
      <p class="m2cg">Hasta ${fmt(cT)} t y ${cP} personas por viaje</p>
     </div>
-   </div>
-  </div>
- </section>
- <section class="sl m2s">${numB(4)}
-  <p class="kick">Estrategia de licitación</p>
-  <div class="m2l">
-   <div class="col">
-    ${row('01','<b>Un trimestre como línea base</b>',`Se licita el programa de viajes de ${Q} semanas: ${nfp(qH)} h y ${nfp(qN)} viajes`)}
-    ${row('02','<b>Se cotizan horas efectivas de navegación</b>','Cada viaje del programa tiene 30 minutos de tolerancia por retrasos o esperas')}
-    ${row('03','<b>Personal y carga por separado</b>','El proveedor puede cotizar el paquete completo, uno solo o los dos por separado')}
-   </div>
-   <div class="col">
-    ${row('04','<b>Hora adicional según la lancha</b>','Lo que pase de la línea base se paga por hora, con tarifa por tipo de lancha')}
-    ${row('05','<b>El proveedor propone las lanchas</b>','No se fija el tipo de lancha: el proveedor propone cómo cubrir la necesidad')}
-    <span class="cvt">Posibles proveedores</span>
-    <div class="m2pv">${pvs}<small>Flota de cada uno en la pestaña Proveedores</small></div>
    </div>
   </div>
  </section>
