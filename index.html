@@ -309,7 +309,9 @@ html.pmode .pexit:hover{opacity:1}
 .m2c1{display:flex;flex-direction:column;gap:2.4vh;flex:1;justify-content:center}
 .m2ct{font-size:clamp(15px,1.4vw,27px)}
 .m2ct th{font-size:clamp(16px,1.5vw,29px)}
-.m2ct th:first-child{width:27%}
+.m2ct th:first-child{width:31%}
+.m2ct .m2dh{font-size:.7em;font-weight:800;margin-left:.35em}
+.m2ct tr.m2sav.m2s2 td{font-size:1.1em;border-top:1px solid rgba(255,255,255,.08)}
 .m2ct td,.m2ct th{padding-top:1.35vh;padding-bottom:1.35vh}
 .m2ct td small{display:block;font-size:.68em;color:rgba(241,239,232,.58)}
 .m2ct td b.cdn,.m2ct td b.cup{font-weight:800}
@@ -1881,6 +1883,8 @@ function renderPres(){
   const sg=v=>(v<0?'−':'+')+kf(Math.abs(v)),sgh=v=>(v<0?'−':'+')+nfp(Math.abs(v))+' h';
   // costos de la tabla en miles, redondeados antes de sumar y restar, para que las filas cuadren a la vista
   const K=v=>Math.round(v/1000),kk=v=>'$'+nfp(v)+'k',P0k=K(P0),P2k=K(P2),U0k=K(U0),U2k=K(U2),Ck=K(COORD),T0k=P0k+U0k+Ck,T2k=P2k+U2k+Ck;
+  // mismo costo si todas las horas (programa y no cubiertas) se pagan a la hora negociada de $175 (Esteban, 30 nov 2026)
+  const NG=175,T0n=K(h0*NG)+K(u0*NG)+Ck,T2n=K(h2*NG)+K(u2*NG)+Ck;
   const sav=v=>{const p=Math.round(Math.abs(v)/K(BASE_COST)*100);return v>=0?`<b class="cdn">${kk(v)}</b> <span class="m2pc">(${p}%)</span>`:`<b class="cup">−${kk(-v)}</b> <span class="m2pc">(${p}% más)</span>`;};   // ahorro contra el costo de hoy
   const dd=(v,f,good)=>Math.abs(v)<0.5?'Igual':`<b class="${v*good<0?'cdn':'cup'}">${v<0?'−':'+'}${f(Math.abs(v))}</b>`;   // diferencia Modelo 2 menos Modelo: verde si conviene, rojo si no
   const cl=t=>t>BASE_COST?'cup':'cdn',dif=t=>{const d=t-BASE_COST;return d>0?`<b class="cup">+${kf(d)}</b><small>${p0(d/BASE_COST*100)} más</small>`:`<b class="cdn">−${kf(-d)}</b><small>${p0(-d/BASE_COST*100)} menos</small>`;};
@@ -1917,15 +1921,16 @@ function renderPres(){
  <section class="sl m2s">${numB(2)}
   <p class="kick">Modelos vs nueva línea base</p>
   <div class="m2c1">
-   <table class="cmt m2ct"><thead><tr><th></th><th>Hoy<small>situación actual</small></th><th>Modelo<small>cálculo anterior</small></th><th>Nueva línea base<small>Modelo 2</small></th><th>Diferencia<small>línea base vs Modelo</small></th></tr></thead><tbody>
-    <tr><td>Horas al año</td><td>${nfp(tH)} h</td><td>${nfp(h0)} h</td><td>${nfp(h2)} h</td><td>${dd(h2-h0,v=>nfp(v)+' h',1)}</td></tr>
-    <tr><td>Cobertura</td><td></td><td>${c0}%</td><td>${c2}%</td><td>${dd(c2-c0,v=>v+' puntos',-1)}</td></tr>
-    <tr><td>Horas no cubiertas</td><td></td><td>${nfp(u0)} h</td><td>${nfp(u2)} h</td><td>${dd(u2-u0,v=>nfp(v)+' h',1)}</td></tr>
-    <tr><td>Programa a ${money(avg)}/h</td><td></td><td>${kk(P0k)}</td><td>${kk(P2k)}</td><td>${dd(P2k-P0k,kk,1)}</td></tr>
-    <tr><td>No cubierto a ${money(avg)}/h</td><td></td><td>${kk(U0k)}</td><td>${kk(U2k)}</td><td>${dd(U2k-U0k,kk,1)}</td></tr>
-    <tr><td>Coordinador</td><td></td><td>${kk(Ck)}</td><td>${kk(Ck)}</td><td>Igual</td></tr>
-    <tr class="ctot"><td>Costo anual</td><td>${kk(K(BASE_COST))}</td><td>${kk(T0k)}</td><td>${kk(T2k)}</td><td>${dd(T2k-T0k,kk,1)}</td></tr>
-    <tr class="m2sav"><td>Ahorro vs actual</td><td></td><td>${sav(K(BASE_COST)-T0k)}</td><td>${sav(K(BASE_COST)-T2k)}</td><td>${dd(T0k-T2k,kk,-1)}</td></tr>
+   <table class="cmt m2ct"><thead><tr><th></th><th>Hoy<small>situación actual</small></th><th>Modelo<small>cálculo anterior</small></th><th>Nueva línea base<small>Modelo 2</small></th></tr></thead><tbody>
+    <tr><td>Horas al año</td><td>${nfp(tH)} h</td><td>${nfp(h0)} h</td><td>${nfp(h2)} h${h2!==h0?` <span class="m2dh ${h2<h0?'cdn':'cup'}">${h2<h0?'−':'+'}${nfp(Math.abs(h2-h0))} h</span>`:''}</td></tr>
+    <tr><td>Cobertura</td><td></td><td>${c0}%</td><td>${c2}%</td></tr>
+    <tr><td>Horas no cubiertas</td><td></td><td>${nfp(u0)} h</td><td>${nfp(u2)} h</td></tr>
+    <tr><td>Programa a ${money(avg)}/h</td><td></td><td>${kk(P0k)}</td><td>${kk(P2k)}</td></tr>
+    <tr><td>No cubierto a ${money(avg)}/h</td><td></td><td>${kk(U0k)}</td><td>${kk(U2k)}</td></tr>
+    <tr><td>Coordinador</td><td></td><td>${kk(Ck)}</td><td>${kk(Ck)}</td></tr>
+    <tr class="ctot"><td>Costo anual</td><td>${kk(K(BASE_COST))}</td><td>${kk(T0k)}</td><td>${kk(T2k)}</td></tr>
+    <tr class="m2sav"><td>Ahorro vs actual</td><td></td><td>${sav(K(BASE_COST)-T0k)}</td><td>${sav(K(BASE_COST)-T2k)}</td></tr>
+    <tr class="m2sav m2s2"><td>Ahorro a ${money(NG)}/h</td><td></td><td>${sav(K(BASE_COST)-T0n)}</td><td>${sav(K(BASE_COST)-T2n)}</td></tr>
    </tbody></table>
   </div>
  </section>
