@@ -314,6 +314,9 @@ html.pmode .pexit:hover{opacity:1}
 .m2ct td small{display:block;font-size:.68em;color:rgba(241,239,232,.58)}
 .m2ct td b.cdn,.m2ct td b.cup{font-weight:800}
 .m2ct tr.ctot td b{font-size:1em}
+.m2ct tr.m2sav td{font-size:1.25em;font-weight:900;border-top:1px solid rgba(255,255,255,.28)}
+.m2ct tr.m2sav td:first-child{color:#C0DD97}
+.m2ct tr.m2sav .m2pc{font-size:.7em;font-weight:700;color:rgba(241,239,232,.7)}
 .m2p{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:2vw;flex:1;align-items:stretch}
 .m2p .col{gap:2.2vh;justify-content:center}
 .m2p .rw{font-size:clamp(19px,1.6vw,30px)}
@@ -1878,6 +1881,7 @@ function renderPres(){
   const sg=v=>(v<0?'−':'+')+kf(Math.abs(v)),sgh=v=>(v<0?'−':'+')+nfp(Math.abs(v))+' h';
   // costos de la tabla en miles, redondeados antes de sumar y restar, para que las filas cuadren a la vista
   const K=v=>Math.round(v/1000),kk=v=>'$'+nfp(v)+'k',P0k=K(P0),P2k=K(P2),U0k=K(U0),U2k=K(U2),Ck=K(COORD),T0k=P0k+U0k+Ck,T2k=P2k+U2k+Ck;
+  const sav=v=>{const p=Math.round(Math.abs(v)/K(BASE_COST)*100);return v>=0?`<b class="cdn">${kk(v)}</b> <span class="m2pc">(${p}%)</span>`:`<b class="cup">−${kk(-v)}</b> <span class="m2pc">(${p}% más)</span>`;};   // ahorro contra el costo de hoy
   const dd=(v,f,good)=>Math.abs(v)<0.5?'Igual':`<b class="${v*good<0?'cdn':'cup'}">${v<0?'−':'+'}${f(Math.abs(v))}</b>`;   // diferencia Modelo 2 menos Modelo: verde si conviene, rojo si no
   const cl=t=>t>BASE_COST?'cup':'cdn',dif=t=>{const d=t-BASE_COST;return d>0?`<b class="cup">+${kf(d)}</b><small>${p0(d/BASE_COST*100)} más</small>`:`<b class="cdn">−${kf(-d)}</b><small>${p0(-d/BASE_COST*100)} menos</small>`;};
   // paquete del trimestre (13 semanas) con el Modelo 2: viajes por tipo y por capacidad
@@ -1921,6 +1925,7 @@ function renderPres(){
     <tr><td>No cubierto a ${money(avg)}/h</td><td></td><td>${kk(U0k)}</td><td>${kk(U2k)}</td><td>${dd(U2k-U0k,kk,1)}</td></tr>
     <tr><td>Coordinador</td><td></td><td>${kk(Ck)}</td><td>${kk(Ck)}</td><td>Igual</td></tr>
     <tr class="ctot"><td>Costo anual</td><td>${kk(K(BASE_COST))}</td><td>${kk(T0k)}</td><td>${kk(T2k)}</td><td>${dd(T2k-T0k,kk,1)}</td></tr>
+    <tr class="m2sav"><td>Ahorro vs actual</td><td></td><td>${sav(K(BASE_COST)-T0k)}</td><td>${sav(K(BASE_COST)-T2k)}</td><td>${dd(T0k-T2k,kk,-1)}</td></tr>
    </tbody></table>
   </div>
  </section>
