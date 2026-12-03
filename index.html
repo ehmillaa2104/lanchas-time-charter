@@ -1958,7 +1958,7 @@ function renderPresAll(){
   <p class="kick">Modelos vs nueva línea base</p>
   <div class="m2c1">
    <table class="cmt m2ct"><thead><tr><th></th><th>Hoy<small>situación actual</small></th><th>Modelo Time Charter<small>cálculo anterior</small><button class="m2go" data-goto="opcion-1">Ver horario ↗</button></th><th>Nueva línea base<small>Modelo 2</small><button class="m2go" data-goto="modelo-2">Ver horario ↗</button></th></tr></thead><tbody>
-    <tr><td>Horas al año</td><td>${nfp(tH)} h</td><td>${nfp(h0)} h</td><td>${nfp(h2)} h${h2!==h0?` <span class="m2dh ${h2<h0?'cdn':'cup'}">${h2<h0?'−':'+'}${nfp(Math.abs(h2-h0))} h</span>`:''}</td></tr>
+    <tr><td>Horas al año</td><td>${nfp(tH)} h</td><td>${nfp(h0)} h</td><td>${nfp(h2)} h${h2!==h0?` <span class="m2dh ${h2<h0?'cdn':'cup'}">${h2<h0?'−':'+'}${nfp(Math.abs(h2-h0))} h (${h2<h0?'−':'+'}${Math.round(Math.abs(h2-h0)/h0*100)}%)</span>`:''}</td></tr>
     <tr><td>Cobertura</td><td></td><td>${c0}%</td><td>${c2}%</td></tr>
     <tr><td>Horas no cubiertas</td><td></td><td>${nfp(u0)} h</td><td>${nfp(u2)} h</td></tr>
     <tr><td>Programa a ${money(avg)}/h</td><td></td><td>${kk(P0k)}</td><td>${kk(P2k)}</td></tr>
